@@ -4121,6 +4121,68 @@ if (emb.links && typeof emb.links === "object") {
 
 </script>
 
+ <script>
+(function () {
+  const photos = [
+    {
+      src: "images/brgyopaohall.jpg",
+      caption: "Barangay Opao Hall"
+    },
+    {
+      src: "images/mactanchanel.jpg",
+      caption: "Mactan Channel"
+    },
+    {
+      src: "images/church.jpg",
+      caption: "Sta. Rosa de Lima Chapel"
+    },
+    {
+      src: "images/drainage.jpg",
+      caption: "Opao Drainage"
+    }
+  ];
+
+  let currentIndex = 0;
+
+  const image = document.getElementById("img-sitios-landmarks");
+  const caption = document.getElementById("sitiosSliderCaption");
+  const counter = document.getElementById("sitiosSliderCounter");
+  const thumbs = document.getElementById("sitiosSliderThumbs");
+
+  function showPhoto(index) {
+    if (!photos.length) return;
+
+    currentIndex = (index + photos.length) % photos.length;
+
+    image.src = photos[currentIndex].src;
+    caption.textContent = photos[currentIndex].caption;
+    counter.textContent = (currentIndex + 1) + " / " + photos.length;
+
+    thumbs.innerHTML = "";
+
+    photos.forEach((photo, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+
+      const thumb = document.createElement("img");
+      thumb.src = photo.src;
+      thumb.alt = photo.caption;
+
+      button.appendChild(thumb);
+      button.onclick = () => showPhoto(i);
+
+      thumbs.appendChild(button);
+    });
+  }
+
+  window.slideSitiosPhoto = function (direction) {
+    showPhoto(currentIndex + direction);
+  };
+
+  showPhoto(0);
+})();
+</script>
+
 
 
 <script>
